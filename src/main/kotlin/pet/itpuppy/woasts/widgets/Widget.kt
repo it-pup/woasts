@@ -1,6 +1,6 @@
 package pet.itpuppy.woasts.widgets
 
-import pet.itpuppy.woasts.WoastsClient
+import pet.itpuppy.woasts.Woasts
 import pet.itpuppy.woasts.config.sections.WidgetConfigSection
 import pet.itpuppy.woasts.helpers.McClient
 import pet.itpuppy.woasts.utils.ColorUtils
@@ -42,7 +42,7 @@ abstract class Widget<T : WidgetConfigSection> {
         val tx = (x + containerWidth / 2) - (McClient.font.width(renderComponent) / 2)
         val ty = (y + containerHeight / 2) - (McClient.font.lineHeight / 2)
 
-        if (!WoastsClient.config.hideBackgroundOverride && showBackground) graphics.fill(x, y, x + containerWidth, y + containerHeight, containerColor)
+        if (!Woasts.config.hideBackgroundOverride && showBackground) graphics.fill(x, y, x + containerWidth, y + containerHeight, containerColor)
         graphics.text(McClient.font, renderComponent, tx, ty, renderColor, true)
     }
 }

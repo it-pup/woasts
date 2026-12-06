@@ -1,6 +1,6 @@
 package pet.itpuppy.woasts.widgets.implementation
 
-import pet.itpuppy.woasts.WoastsClient
+import pet.itpuppy.woasts.Woasts
 import pet.itpuppy.woasts.config.sections.FPSConfigSection
 import pet.itpuppy.woasts.helpers.McClient
 import pet.itpuppy.woasts.utils.FontUtils
@@ -11,12 +11,12 @@ import net.minecraft.network.chat.MutableComponent
 @Woast
 object FPSWidget : Widget<FPSConfigSection>() {
     override val config: FPSConfigSection
-        get() = WoastsClient.config.fpsConfig
+        get() = Woasts.config.fpsConfig
 
     override fun getRenderColor(): Int {
         return when (McClient.instance.fps) {
-            in 0..<WoastsClient.config.fpsConfig.optimalFps -> WoastsClient.config.fpsConfig.yellowFpsColor
-            else -> WoastsClient.config.fpsConfig.greenFpsColor
+            in 0..<Woasts.config.fpsConfig.optimalFps -> Woasts.config.fpsConfig.yellowFpsColor
+            else -> Woasts.config.fpsConfig.greenFpsColor
         }
     }
 

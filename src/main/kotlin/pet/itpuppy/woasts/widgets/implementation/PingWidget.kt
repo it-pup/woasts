@@ -1,6 +1,6 @@
 package pet.itpuppy.woasts.widgets.implementation
 
-import pet.itpuppy.woasts.WoastsClient
+import pet.itpuppy.woasts.Woasts
 import pet.itpuppy.woasts.config.sections.PingConfigSection
 import pet.itpuppy.woasts.features.PingListener
 import pet.itpuppy.woasts.helpers.McClient
@@ -16,7 +16,7 @@ object PingWidget : Widget<PingConfigSection>() {
     private var lastPingValue: Long = 0L
 
     override val config: PingConfigSection
-        get() = WoastsClient.config.pingConfig
+        get() = Woasts.config.pingConfig
 
     val isSinglePlayer: Boolean
         get() = /*? if >= 26.2 {*/!McClient.instance.isMultiplayerServer/*? } else*///McClient.instance.isSingleplayer
@@ -31,7 +31,7 @@ object PingWidget : Widget<PingConfigSection>() {
 
     override fun getRenderValue(): String {
         val currentTime = System.currentTimeMillis()
-        if (currentTime - lastPingTime >= WoastsClient.config.pingConfig.updateTime * SECOND) {
+        if (currentTime - lastPingTime >= Woasts.config.pingConfig.updateTime * SECOND) {
             lastPingTime = currentTime
             lastPingValue = PingListener.getPing() ?: 0
         }
@@ -40,16 +40,16 @@ object PingWidget : Widget<PingConfigSection>() {
     }
 
     override fun getRenderColor(): Int {
-        val greenRange = WoastsClient.config.pingConfig.greenPingRange
-        val yellowRange = greenRange + WoastsClient.config.pingConfig.yellowPingRange
-        val orangeRange = yellowRange + WoastsClient.config.pingConfig.orangePingRange
+        val greenRange = Woasts.config.pingConfig.greenPingRange
+        val yellowRange = greenRange + Woasts.config.pingConfig.yellowPingRange
+        val orangeRange = yellowRange + Woasts.config.pingConfig.orangePingRange
 
         return when (lastPingValue) {
-            0L -> WoastsClient.config.pingConfig.grayPingColor
-            in 1L..greenRange -> WoastsClient.config.pingConfig.greenPingColor
-            in greenRange + 1L..yellowRange -> WoastsClient.config.pingConfig.yellowPingColor
-            in yellowRange + 1L..orangeRange -> WoastsClient.config.pingConfig.orangePingColor
-            else -> WoastsClient.config.pingConfig.redPingColor
+            0L -> Woasts.config.pingConfig.grayPingColor
+            in 1L..greenRange -> Woasts.config.pingConfig.greenPingColor
+            in greenRange + 1L..yellowRange -> Woasts.config.pingConfig.yellowPingColor
+            in yellowRange + 1L..orangeRange -> Woasts.config.pingConfig.orangePingColor
+            else -> Woasts.config.pingConfig.redPingColor
         }
     }
 }

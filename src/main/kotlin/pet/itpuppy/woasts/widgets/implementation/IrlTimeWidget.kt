@@ -1,6 +1,6 @@
 package pet.itpuppy.woasts.widgets.implementation
 
-import pet.itpuppy.woasts.WoastsClient
+import pet.itpuppy.woasts.Woasts
 import pet.itpuppy.woasts.config.sections.IrlTimeConfigSection
 import pet.itpuppy.woasts.utils.ColorUtils
 import pet.itpuppy.woasts.utils.FontUtils
@@ -18,7 +18,7 @@ object IrlTimeWidget : Widget<IrlTimeConfigSection>() {
     private val nightColor = ColorUtils.hexToArgb("#74B9FFFF")
 
     override val config: IrlTimeConfigSection
-        get() = WoastsClient.config.irlTimeConfig
+        get() = Woasts.config.irlTimeConfig
 
     override fun getRenderColor(): Int {
         return if (LocalDateTime.now().hour in 6..17) dayColor else nightColor

@@ -1,7 +1,6 @@
 package pet.itpuppy.woasts.widgets
 
 import pet.itpuppy.woasts.Woasts
-import pet.itpuppy.woasts.WoastsClient
 import pet.itpuppy.woasts.config.Config
 import pet.itpuppy.woasts.generated.WoastWidgets
 import pet.itpuppy.woasts.helpers.McClient
@@ -19,7 +18,7 @@ object WidgetRenderer {
     private const val CONTAINER_HEIGHT: Int = 14
 
     private fun render(graphics: GuiGraphicsExtractor, tickCounter: DeltaTracker) {
-        val config = WoastsClient.config
+        val config = Woasts.config
 
         //~ if < 26.2 'gui.hud.isHidden' -> 'options.hideGui'
         if (McClient.instance.gui.hud.isHidden) return
@@ -48,7 +47,7 @@ object WidgetRenderer {
         for (line in lines) {
             var x = if (isLeft) config.horizontalMargin else McClient.window.guiScaledWidth - config.horizontalMargin
 
-            for ((index, widget) in line.withIndex()) {
+            for ([index, widget] in line.withIndex()) {
                 if (!isLeft) {
                     x -= if (index == 0) widget.containerWidth else widget.containerWidth + config.spacing
                 }

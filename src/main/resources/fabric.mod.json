@@ -19,20 +19,12 @@
     "environment": "client",
 
     "entrypoints": {
-        "main": [
+        "client": [
             {
                 "value": "pet.itpuppy.woasts.Woasts",
                 "adapter": "kotlin"
             }
         ],
-
-        "client": [
-            {
-                "value": "pet.itpuppy.woasts.WoastsClient",
-                "adapter": "kotlin"
-            }
-        ],
-
         "modmenu": [
             {
                 "value": "pet.itpuppy.woasts.integration.ModMenuIntegration",

@@ -2,8 +2,8 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     id("net.fabricmc.fabric-loom")
-    id("org.jetbrains.kotlin.jvm") version "2.4.10"
-    id("com.google.devtools.ksp") version "2.3.11"
+    id("org.jetbrains.kotlin.jvm") version "2.5.0"
+    id("com.google.devtools.ksp") version "2.3.15"
 
     `maven-publish`
 }
@@ -94,13 +94,11 @@ tasks.processResources {
 
 val mcVersion = sc.current.version.replace(".", "")
 
-// grr annoying warnings
-@Suppress("DEPRECATION")
 loom {
     runConfigs["client"].apply {
-        ideConfigGenerated(true)
-        runDir = "../../run"
-        vmArg("-Dfabric.modsFolder=${mcVersion}Mods")
+        generateRunConfig = true
+        runDirectory = file("../../run")
+        jvmArguments.add("-Dfabric.modsFolder=${mcVersion}Mods")
     }
     accessWidenerPath = rootProject.file("src/main/resources/woasts.classtweaker")
 }
@@ -135,19 +133,5 @@ tasks.jar {
 
 tasks.named("sourcesJar") {
     // needed for proper building
-
     dependsOn("flattenLang")
-}
-
-publishing {
-    // configure the maven publication
-
-    publications {
-        register<MavenPublication>("mavenJava") {
-            from(components["java"])
-        }
-    }
-
-    // See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
-    repositories { }
 }

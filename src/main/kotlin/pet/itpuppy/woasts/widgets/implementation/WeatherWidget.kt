@@ -1,6 +1,6 @@
 package pet.itpuppy.woasts.widgets.implementation
 
-import pet.itpuppy.woasts.WoastsClient
+import pet.itpuppy.woasts.Woasts
 import pet.itpuppy.woasts.config.sections.WeatherConfigSection
 import pet.itpuppy.woasts.helpers.McClient
 import pet.itpuppy.woasts.utils.ColorUtils
@@ -14,7 +14,7 @@ import net.minecraft.world.level.Level
 @Woast
 object WeatherWidget : Widget<WeatherConfigSection>() {
     override val config: WeatherConfigSection
-        get() = WoastsClient.config.weatherConfig
+        get() = Woasts.config.weatherConfig
 
     val currentWeather: Weather?
         get() {
