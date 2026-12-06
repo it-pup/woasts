@@ -9,7 +9,7 @@ import pet.itpuppy.woasts.widgets.Widget
 import pet.itpuppy.woasts.widgets.Woast
 
 @Woast
-object PositionWidget : Widget<PositionConfigSection>() {
+object PositionWidget : Widget<PositionConfigSection>(3) {
     override val config: PositionConfigSection
         get() = Woasts.config.positionConfig
 

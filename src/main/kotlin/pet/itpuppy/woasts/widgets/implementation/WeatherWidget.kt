@@ -1,5 +1,7 @@
 package pet.itpuppy.woasts.widgets.implementation
 
+import net.minecraft.network.chat.MutableComponent
+import net.minecraft.world.level.Level
 import pet.itpuppy.woasts.Woasts
 import pet.itpuppy.woasts.config.sections.WeatherConfigSection
 import pet.itpuppy.woasts.helpers.McClient
@@ -8,11 +10,9 @@ import pet.itpuppy.woasts.utils.FontUtils
 import pet.itpuppy.woasts.utils.StringUtils.toTitleCase
 import pet.itpuppy.woasts.widgets.Widget
 import pet.itpuppy.woasts.widgets.Woast
-import net.minecraft.network.chat.MutableComponent
-import net.minecraft.world.level.Level
 
 @Woast
-object WeatherWidget : Widget<WeatherConfigSection>() {
+object WeatherWidget : Widget<WeatherConfigSection>(7) {
     override val config: WeatherConfigSection
         get() = Woasts.config.weatherConfig
 

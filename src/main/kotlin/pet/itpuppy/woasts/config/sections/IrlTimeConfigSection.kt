@@ -5,5 +5,11 @@ class IrlTimeConfigSection : WidgetConfigSection {
 
     override var showBackground: Boolean = true
 
+    var showLabel: Boolean = true
+
     var time24hFormat: Boolean = true
+
+    var showSeconds: Boolean = false
+
+    var showTimeZone: Boolean = false
 }

@@ -1,14 +1,14 @@
 package pet.itpuppy.woasts.widgets
 
-import pet.itpuppy.woasts.Woasts
-import pet.itpuppy.woasts.config.Config
-import pet.itpuppy.woasts.generated.WoastWidgets
-import pet.itpuppy.woasts.helpers.McClient
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements
 import net.minecraft.client.DeltaTracker
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.network.chat.Component
+import pet.itpuppy.woasts.Woasts
+import pet.itpuppy.woasts.config.Config
+import pet.itpuppy.woasts.generated.WoastWidgets
+import pet.itpuppy.woasts.helpers.McClient
 import pet.itpuppy.woasts.utils.ComponentUtils.splitLines
 
 object WidgetRenderer {
@@ -24,7 +24,7 @@ object WidgetRenderer {
         if (McClient.instance.gui.hud.isHidden) return
         if (!config.mainSwitch) return
 
-        val enabled = widgets.filter { it.isEnabled && it.shouldRender() }
+        val enabled = widgets.filter { it.isEnabled && it.shouldRender() }.sortedBy { it.priority }
         if (enabled.isEmpty()) return
 
         val lines = if (config.wrap > 0) {

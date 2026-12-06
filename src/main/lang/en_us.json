@@ -147,7 +147,10 @@
                         "@": "Irl Time Widget",
                         "isEnabled": "Enabled",
                         "showBackground": "Show Background",
-                        "time24hFormat": "24 Hour Format"
+                        "showLabel": "Show Label",
+                        "time24hFormat": "24 Hour Format",
+                        "showSeconds": "Show Seconds",
+                        "showTimeZone": "Show Time Zone"
                     },
 
                     "ingameTimeConfig": {

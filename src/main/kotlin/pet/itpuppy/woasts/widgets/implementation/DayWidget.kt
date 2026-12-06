@@ -1,5 +1,6 @@
 package pet.itpuppy.woasts.widgets.implementation
 
+import net.minecraft.network.chat.MutableComponent
 import pet.itpuppy.woasts.Woasts
 import pet.itpuppy.woasts.config.sections.DayConfigSection
 import pet.itpuppy.woasts.helpers.McClient
@@ -8,10 +9,9 @@ import pet.itpuppy.woasts.utils.FontUtils
 import pet.itpuppy.woasts.utils.StringUtils.toFormattedString
 import pet.itpuppy.woasts.widgets.Widget
 import pet.itpuppy.woasts.widgets.Woast
-import net.minecraft.network.chat.MutableComponent
 
 @Woast
-object DayWidget : Widget<DayConfigSection>() {
+object DayWidget : Widget<DayConfigSection>(5) {
 
     override val config: DayConfigSection
         get() = Woasts.config.dayConfig
