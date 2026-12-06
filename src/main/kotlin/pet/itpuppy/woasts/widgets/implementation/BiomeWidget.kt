@@ -1,6 +1,6 @@
 package pet.itpuppy.woasts.widgets.implementation
 
-import pet.itpuppy.woasts.WoastsClient
+import pet.itpuppy.woasts.Woasts
 import pet.itpuppy.woasts.config.sections.BiomeConfigSection
 import pet.itpuppy.woasts.helpers.McClient
 import pet.itpuppy.woasts.utils.ColorUtils
@@ -16,7 +16,7 @@ import kotlin.jvm.optionals.getOrNull
 @Woast
 object BiomeWidget : Widget<BiomeConfigSection>() {
     override val config: BiomeConfigSection
-        get() = WoastsClient.config.biomeConfig
+        get() = Woasts.config.biomeConfig
 
     val currentBiome: Holder<Biome>?
         get() = McClient.player?.let { McClient.level?.getBiome(it.blockPosition()) }

@@ -1,8 +1,7 @@
 package pet.itpuppy.woasts.widgets.implementation
 
-import net.minecraft.ChatFormatting
 import net.minecraft.network.chat.Component
-import pet.itpuppy.woasts.WoastsClient
+import pet.itpuppy.woasts.Woasts
 import pet.itpuppy.woasts.config.sections.IngameTimeConfigSection
 import pet.itpuppy.woasts.helpers.McClient
 import pet.itpuppy.woasts.utils.ColorUtils
@@ -10,7 +9,6 @@ import pet.itpuppy.woasts.utils.FontUtils
 import pet.itpuppy.woasts.widgets.Widget
 import pet.itpuppy.woasts.widgets.Woast
 import net.minecraft.network.chat.MutableComponent
-import net.minecraft.network.chat.TextColor
 
 @Woast
 object IngameTimeWidget : Widget<IngameTimeConfigSection>() {
@@ -18,7 +16,7 @@ object IngameTimeWidget : Widget<IngameTimeConfigSection>() {
     private val nightColor = ColorUtils.hexToArgb("#3498DBFF")
 
     override val config: IngameTimeConfigSection
-        get() = WoastsClient.config.ingameTimeConfig
+        get() = Woasts.config.ingameTimeConfig
 
     val time: Long
         get() = (if (config.onlyShowInOverworld) McClient.level?.defaultClockTime else McClient.level?.overworldClockTime) ?: 0

@@ -1,6 +1,6 @@
 package pet.itpuppy.woasts.widgets.implementation
 
-import pet.itpuppy.woasts.WoastsClient
+import pet.itpuppy.woasts.Woasts
 import pet.itpuppy.woasts.config.sections.DayConfigSection
 import pet.itpuppy.woasts.helpers.McClient
 import pet.itpuppy.woasts.utils.ColorUtils
@@ -14,7 +14,7 @@ import net.minecraft.network.chat.MutableComponent
 object DayWidget : Widget<DayConfigSection>() {
 
     override val config: DayConfigSection
-        get() = WoastsClient.config.dayConfig
+        get() = Woasts.config.dayConfig
 
     val time: Long
         get() = (if (config.onlyShowInOverworld) McClient.level?.defaultClockTime else McClient.level?.overworldClockTime) ?: 0
