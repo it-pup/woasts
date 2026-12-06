@@ -10,7 +10,7 @@ import pet.itpuppy.woasts.widgets.Widget
 import pet.itpuppy.woasts.widgets.Woast
 
 @Woast
-object PingWidget : Widget<PingConfigSection>(2) {
+object PingWidget : Widget<PingConfigSection>(0) {
     private const val SECOND: Int = 1000
     private var lastPingTime: Long = 0L
     private var lastPingValue: Long = 0L

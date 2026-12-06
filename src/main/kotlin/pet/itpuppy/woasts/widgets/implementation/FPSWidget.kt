@@ -9,7 +9,7 @@ import pet.itpuppy.woasts.widgets.Widget
 import pet.itpuppy.woasts.widgets.Woast
 
 @Woast
-object FPSWidget : Widget<FPSConfigSection>(0) {
+object FPSWidget : Widget<FPSConfigSection>(1) {
     override val config: FPSConfigSection
         get() = Woasts.config.fpsConfig
 

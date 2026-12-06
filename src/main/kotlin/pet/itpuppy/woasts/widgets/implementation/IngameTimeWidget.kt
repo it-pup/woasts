@@ -11,7 +11,7 @@ import pet.itpuppy.woasts.widgets.Widget
 import pet.itpuppy.woasts.widgets.Woast
 
 @Woast
-object IngameTimeWidget : Widget<IngameTimeConfigSection>(4) {
+object IngameTimeWidget : Widget<IngameTimeConfigSection>(7) {
     private val dayColor = ColorUtils.hexToArgb("#F1C40FFF")
     private val nightColor = ColorUtils.hexToArgb("#3498DBFF")
 

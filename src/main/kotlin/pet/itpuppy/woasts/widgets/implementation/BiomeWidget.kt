@@ -14,7 +14,7 @@ import pet.itpuppy.woasts.widgets.Woast
 import kotlin.jvm.optionals.getOrNull
 
 @Woast
-object BiomeWidget : Widget<BiomeConfigSection>(6) {
+object BiomeWidget : Widget<BiomeConfigSection>(3) {
     override val config: BiomeConfigSection
         get() = Woasts.config.biomeConfig
 

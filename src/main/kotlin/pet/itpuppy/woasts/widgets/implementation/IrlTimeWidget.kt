@@ -11,7 +11,7 @@ import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 
 @Woast
-object IrlTimeWidget : Widget<IrlTimeConfigSection>(1) {
+object IrlTimeWidget : Widget<IrlTimeConfigSection>(6) {
     private val dayColor = ColorUtils.hexToArgb("#FFEAA7FF")
     private val nightColor = ColorUtils.hexToArgb("#74B9FFFF")
 

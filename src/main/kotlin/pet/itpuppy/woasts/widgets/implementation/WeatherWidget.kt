@@ -12,7 +12,7 @@ import pet.itpuppy.woasts.widgets.Widget
 import pet.itpuppy.woasts.widgets.Woast
 
 @Woast
-object WeatherWidget : Widget<WeatherConfigSection>(7) {
+object WeatherWidget : Widget<WeatherConfigSection>(4) {
     override val config: WeatherConfigSection
         get() = Woasts.config.weatherConfig
 
