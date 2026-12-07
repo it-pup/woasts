@@ -9,6 +9,6 @@ class UsernameConfigSection : WidgetConfigSection {
     override var showBackground: Boolean = true
     override var showIcon: Boolean = true
 
-    @ConfigEntry.ColorPicker
+    @ConfigEntry.ColorPicker(allowAlpha = true)
     var color: Int = ColorUtils.Catppuccin.BRIGHT_YELLOW.hex
 }
