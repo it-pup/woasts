@@ -1,6 +1,7 @@
 package pet.itpuppy.woasts.widgets.implementation
 
 import net.minecraft.network.chat.Component
+import net.minecraft.network.chat.MutableComponent
 import pet.itpuppy.woasts.Woasts
 import pet.itpuppy.woasts.config.sections.IngameTimeConfigSection
 import pet.itpuppy.woasts.helpers.McClient
@@ -8,10 +9,9 @@ import pet.itpuppy.woasts.utils.ColorUtils
 import pet.itpuppy.woasts.utils.FontUtils
 import pet.itpuppy.woasts.widgets.Widget
 import pet.itpuppy.woasts.widgets.Woast
-import net.minecraft.network.chat.MutableComponent
 
 @Woast
-object IngameTimeWidget : Widget<IngameTimeConfigSection>() {
+object IngameTimeWidget : Widget<IngameTimeConfigSection>(7) {
     private val dayColor = ColorUtils.hexToArgb("#F1C40FFF")
     private val nightColor = ColorUtils.hexToArgb("#3498DBFF")
 

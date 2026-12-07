@@ -1,5 +1,8 @@
 package pet.itpuppy.woasts.widgets.implementation
 
+import net.minecraft.core.Holder
+import net.minecraft.network.chat.MutableComponent
+import net.minecraft.world.level.biome.Biome
 import pet.itpuppy.woasts.Woasts
 import pet.itpuppy.woasts.config.sections.BiomeConfigSection
 import pet.itpuppy.woasts.helpers.McClient
@@ -8,13 +11,10 @@ import pet.itpuppy.woasts.utils.FontUtils
 import pet.itpuppy.woasts.utils.StringUtils.toTitleCase
 import pet.itpuppy.woasts.widgets.Widget
 import pet.itpuppy.woasts.widgets.Woast
-import net.minecraft.core.Holder
-import net.minecraft.network.chat.MutableComponent
-import net.minecraft.world.level.biome.Biome
 import kotlin.jvm.optionals.getOrNull
 
 @Woast
-object BiomeWidget : Widget<BiomeConfigSection>() {
+object BiomeWidget : Widget<BiomeConfigSection>(3) {
     override val config: BiomeConfigSection
         get() = Woasts.config.biomeConfig
 

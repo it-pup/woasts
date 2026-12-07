@@ -1,5 +1,6 @@
 package pet.itpuppy.woasts.widgets.implementation
 
+import net.minecraft.network.chat.MutableComponent
 import pet.itpuppy.woasts.Woasts
 import pet.itpuppy.woasts.config.sections.PingConfigSection
 import pet.itpuppy.woasts.features.PingListener
@@ -7,10 +8,9 @@ import pet.itpuppy.woasts.helpers.McClient
 import pet.itpuppy.woasts.utils.FontUtils
 import pet.itpuppy.woasts.widgets.Widget
 import pet.itpuppy.woasts.widgets.Woast
-import net.minecraft.network.chat.MutableComponent
 
 @Woast
-object PingWidget : Widget<PingConfigSection>() {
+object PingWidget : Widget<PingConfigSection>(0) {
     private const val SECOND: Int = 1000
     private var lastPingTime: Long = 0L
     private var lastPingValue: Long = 0L

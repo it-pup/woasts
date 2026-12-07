@@ -1,17 +1,18 @@
 package pet.itpuppy.woasts.widgets
 
-import pet.itpuppy.woasts.Woasts
-import pet.itpuppy.woasts.config.sections.WidgetConfigSection
-import pet.itpuppy.woasts.helpers.McClient
-import pet.itpuppy.woasts.utils.ColorUtils
-import pet.itpuppy.woasts.utils.FontUtils
 import me.owdding.ktmodules.AutoCollect
 import net.minecraft.client.DeltaTracker
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.MutableComponent
+import pet.itpuppy.woasts.Woasts
+import pet.itpuppy.woasts.config.sections.WidgetConfigSection
+import pet.itpuppy.woasts.helpers.McClient
+import pet.itpuppy.woasts.utils.ColorUtils
+import pet.itpuppy.woasts.utils.FontUtils
 
-abstract class Widget<T : WidgetConfigSection> {
+// priority is determined through natural ordering (lowest goes first)
+abstract class Widget<T : WidgetConfigSection>(val priority: Int = Int.MAX_VALUE) {
     abstract val config: T
 
     val isEnabled: Boolean get() = config.isEnabled
