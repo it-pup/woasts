@@ -22,6 +22,7 @@ object ColorUtils {
         RED(hexToArgb("#e78284ff")),
         PEACH(hexToArgb("#ef9f76ff")),
         YELLOW(hexToArgb("#e5c890ff")),
+        BRIGHT_YELLOW(hexToArgb("#df8e1dff")),
         GREEN(hexToArgb("#a6d189ff")),
         LATTE_GREEN(hexToArgb("#40a02bff")),
         SKY(hexToArgb("#99d1dbff")),

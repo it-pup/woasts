@@ -24,6 +24,7 @@ object FontUtils {
         RAIN("\uE008"),
         THUNDER("\uE009"),
         CALENDAR("\uE00A"),
+        SHINE("\uE00B"),
         ;
 
         constructor(c: String) : this(Component.literal(c).withStyle(iconFont))
