@@ -4,9 +4,10 @@ import pet.itpuppy.woasts.utils.ColorUtils
 import me.shedaniel.autoconfig.annotation.ConfigEntry
 
 class PingConfigSection : WidgetConfigSection {
-    override var isEnabled: Boolean = true
 
+    override var isEnabled: Boolean = true
     override var showBackground: Boolean = true
+    override var showIcon: Boolean = true
 
     var hideInSingleplayer: Boolean = true
 

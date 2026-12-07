@@ -4,9 +4,10 @@ import pet.itpuppy.woasts.utils.ColorUtils
 import me.shedaniel.autoconfig.annotation.ConfigEntry
 
 class FPSConfigSection : WidgetConfigSection {
-    override var isEnabled: Boolean = true
 
+    override var isEnabled: Boolean = true
     override var showBackground: Boolean = true
+    override var showIcon: Boolean = true
 
     @ConfigEntry.Gui.Tooltip
     var optimalFps: Int = 60
