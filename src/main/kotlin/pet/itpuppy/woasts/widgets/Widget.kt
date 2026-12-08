@@ -17,6 +17,7 @@ abstract class Widget<T : WidgetConfigSection>(val priority: Int = Int.MAX_VALUE
 
     val isEnabled: Boolean get() = config.isEnabled
     val showBackground: Boolean get() = config.showBackground
+    val showIcon: Boolean get() = config.showIcon
 
     var containerWidth: Int = 0
     val containerHeight: Int = 14
@@ -32,12 +33,16 @@ abstract class Widget<T : WidgetConfigSection>(val priority: Int = Int.MAX_VALUE
 
     fun render(graphics: GuiGraphicsExtractor, tickCounter: DeltaTracker, x: Int, y: Int) {
         val renderColor = getRenderColor()
-        val renderComponent = Component.empty()
-            .append(getRenderIcon())
-            .append(
-                Component.literal(" ${getRenderValue()}")
+        val renderComponent = Component.empty().apply {
+            if (showIcon) {
+                append(getRenderIcon())
+                append(Component.literal(" "))
+            }
+            append(
+                Component.literal(getRenderValue())
                     .withStyle(FontUtils.defaultFont),
             )
+        }
 
         containerWidth = McClient.font.width(renderComponent) + 10
         val tx = (x + containerWidth / 2) - (McClient.font.width(renderComponent) / 2)

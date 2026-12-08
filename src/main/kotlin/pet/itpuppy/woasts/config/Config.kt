@@ -13,6 +13,7 @@ import me.shedaniel.autoconfig.ConfigData
 import me.shedaniel.autoconfig.annotation.Config
 import me.shedaniel.autoconfig.annotation.ConfigEntry
 import me.shedaniel.clothconfig2.gui.entries.SelectionListEntry
+import pet.itpuppy.woasts.config.sections.UsernameConfigSection
 
 @Config(name = Woasts.MOD_ID)
 class Config : ConfigData {
@@ -73,4 +74,7 @@ class Config : ConfigData {
 
     @ConfigEntry.Gui.CollapsibleObject
     var dayConfig: DayConfigSection = DayConfigSection()
+
+    @ConfigEntry.Gui.CollapsibleObject
+    var usernameConfig: UsernameConfigSection = UsernameConfigSection()
 }

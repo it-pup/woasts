@@ -57,6 +57,7 @@
                         "@": "Ping Widget",
                         "isEnabled": "Enabled",
                         "showBackground": "Show Background",
+                        "showIcon": "Show Icon",
                         "hideInSingleplayer": "Hide In Singleplayer",
 
                         "updateTime": {
@@ -107,6 +108,7 @@
                         "@": "Position Widget",
                         "isEnabled": "Enabled",
                         "showBackground": "Show Background",
+                        "showIcon": "Show Icon",
                         "color": "Color"
                     },
 
@@ -114,6 +116,7 @@
                         "@": "FPS Widget",
                         "isEnabled": "Enabled",
                         "showBackground": "Show Background",
+                        "showIcon": "Show Icon",
 
                         "optimalFps": {
                             "@": "Optimal FPS",
@@ -133,6 +136,7 @@
                         "@": "Biome Widget",
                         "isEnabled": "Enabled",
                         "showBackground": "Show Background",
+                        "showIcon": "Show Icon",
                         "grassTextColor": {
                             "@": "Grass Text Color",
                             "@Tooltip": "Uses the biomes grass color as the color for the text."
@@ -147,6 +151,7 @@
                         "@": "Irl Time Widget",
                         "isEnabled": "Enabled",
                         "showBackground": "Show Background",
+                        "showIcon": "Show Icon",
                         "showLabel": "Show Label",
                         "time24hFormat": "24 Hour Format",
                         "showSeconds": "Show Seconds",
@@ -157,6 +162,7 @@
                         "@": "In-game Time Widget",
                         "isEnabled": "Enabled",
                         "showBackground": "Show Background",
+                        "showIcon": "Show Icon",
                         "time24hFormat": "24 Hour Format",
                         "onlyShowInOverworld": {
                             "@": "Only Show In Overworld",
@@ -168,6 +174,7 @@
                         "@": "Weather Widget",
                         "isEnabled": "Enabled",
                         "showBackground": "Show Background",
+                        "showIcon": "Show Icon",
                         "hideWhenClear": "Hide When Clear Weather"
                     },
 
@@ -175,10 +182,19 @@
                         "@": "Day Widget",
                         "isEnabled": "Enabled",
                         "showBackground": "Show Background",
+                        "showIcon": "Show Icon",
                         "onlyShowInOverworld": {
                             "@": "Only Show In Overworld",
                             "@Tooltip": "Only shows the widget in the overworld, if disabled it shows the overworld time in other dimensions."
                         }
+                    },
+
+                    "usernameConfig": {
+                        "@": "Username Widget",
+                        "isEnabled": "Enabled",
+                        "showBackground": "Show Background",
+                        "showIcon": "Show Icon",
+                        "color": "Color"
                     }
                 }
             }
